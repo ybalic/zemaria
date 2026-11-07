@@ -3,177 +3,329 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="refresh" content="2;url=https://t.me/zezemariabot?start=linkbio2">
-  <meta name="description" content="Redirecionando para o canal Telegram VIP de @zemariaon. Aguarde 2 segundos...">
-  <meta name="theme-color" content="#050505">
-  <title>Redirecionando para o Telegram VIP...</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
-  <!-- Google Fonts -->
+  <title>ESCOLHA SEU ACESSO — VIP EXCLUSIVO</title>
+  <meta name="description"
+    content="Acesse o canal oficial de prévias no Telegram ou garanta seu acesso ao conteúdo exclusivo VIP.">
+
+  <!-- Metas de Compartilhamento (Open Graph) -->
+  <meta property="og:title" content="ESCOLHA SEU ACESSO — VIP EXCLUSIVO">
+  <meta property="og:description" content="Acesse os canais exclusivos e prévias liberadas.">
+  <meta property="og:image" content="foto.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Cores de Tema do Navegador (Mobile) -->
+  <meta name="theme-color" content="#ff1493">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <!-- Google Fonts de Alta Performance -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,900&family=Plus+Jakarta+Sans:wght@600;700;800;900&family=Syne:wght@700;800;900&display=swap"
+    rel="stylesheet">
 
-  <!-- Favicon inline (red diamond) -->
-  <link rel="icon"
-    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>💎</text></svg>">
+  <!-- Estilos da PRESSel -->
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <main class="container redirect-container" id="redirect-screen">
+  <!-- ====================================================================
+       CAMADA DE FUNDO DINÂMICA (GRAIN TEXTURE, GLOW & Y2K SPARKLES)
+       ==================================================================== -->
+  <div class="bg-canvas" aria-hidden="true">
+    <div class="bg-grain"></div>
+    <div class="bg-dots"></div>
+    <div class="bg-glow-orb-1"></div>
+    <div class="bg-glow-orb-2"></div>
 
-    <!-- ── Profile with Animated Radar / Glowing Ring ── -->
-    <div class="profile-wrapper">
-      <div class="loader-orbit" aria-hidden="true"></div>
-      <div class="profile-glow" aria-hidden="true"></div>
-      <img src="profile.jpeg" alt="Foto de @zemariaon" class="profile-photo" loading="eager">
-      <span class="status-badge-vip">VIP</span>
-    </div>
+    <!-- Estrelas e Brilhos Flutuantes Y2K -->
+    <svg class="floating-element sparkle-star sparkle-1" viewBox="0 0 24 24" fill="#ffffff">
+      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+    </svg>
+    <svg class="floating-element sparkle-star sparkle-2" viewBox="0 0 24 24" fill="#ffe600">
+      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+    </svg>
+    <svg class="floating-element sparkle-star sparkle-3" viewBox="0 0 24 24" fill="#ffffff">
+      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+    </svg>
+    <svg class="floating-element sparkle-star sparkle-4" viewBox="0 0 24 24" fill="#ffe4ec">
+      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+    </svg>
+    <svg class="floating-element sparkle-star sparkle-5" viewBox="0 0 24 24" fill="#ffffff">
+      <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z" />
+    </svg>
+  </div>
 
-    <!-- ── Profile & Info ── -->
-    <div class="username-section">
-      <h1 class="username">
-        @zemariaon
-        <!-- Verified badge -->
-        <span class="verified-badge" title="Canal Verificado">
-          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M9 12l2 2 4-4" stroke="#FF003C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" stroke="#FF003C"
-              stroke-width="1.5" fill="none"></path>
-          </svg>
-        </span>
-      </h1>
-      <div class="status-online">
-        <span class="status-dot-wrapper">
-          <span class="status-dot-ping"></span>
-          <span class="status-dot"></span>
-        </span>
-        <span class="status-text">Canal VIP Online</span>
+  <!-- ====================================================================
+       CONTAINER DA PÁGINA (LAYOUT PRINCIPAL)
+       ==================================================================== -->
+  <main class="page-wrapper">
+
+    <!-- 1. BARRA SUPERIOR: STATUS LIVE & BADGES -->
+    <header class="top-header">
+      <div class="badge-pill badge-live">
+        <span class="pulse-indicator"></span>
+        <span>ONLINE AGORA</span>
       </div>
-    </div>
-
-    <!-- ── Loading Card ── -->
-    <section class="loading-card" aria-label="Progresso do redirecionamento">
-      <div class="loading-header">
-        <span class="loading-title">REDIRECIONANDO</span>
-        <span class="loading-percentage" id="load-percentage" aria-live="polite">0%</span>
+      <div class="badge-pill badge-vip">
+        <span>✦ VIP 18+ ✦</span>
       </div>
+    </header>
 
-      <!-- Progress Bar Track -->
-      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-wrapper">
-        <div class="progress-bar" id="progress-fill"></div>
-      </div>
+    <!-- 2. HEAD / FOTOGRAFIA PRINCIPAL COM ESTÉTICA EDITORIAL -->
+    <section class="hero-photo-section">
+      <!-- Halo de luz magenta/rosa -->
+      <div class="photo-aura" aria-hidden="true"></div>
 
-      <!-- Dynamic Status Messages -->
-      <div class="status-message-wrapper">
-        <span class="status-spinner-small" aria-hidden="true"></span>
-        <p class="status-message" id="status-step">Iniciando conexão segura...</p>
-      </div>
+      <div class="photo-frame-container">
+        <!-- Sticker Superior Flutuante -->
+        <div class="photo-sticker-top">
+          <span>🔥</span>
+          <span>100% EXCLUSIVO</span>
+        </div>
 
-      <!-- Time remaining indicator -->
-      <div class="countdown-note">
-        Transferindo para o Telegram em <strong id="countdown-seconds">2s</strong>...
-      </div>
-    </section>
+        <!-- Fotografia Principal da Pasta (Otimizada com Fallback) -->
+        <picture>
+          <source srcset="foto-opt.png" type="image/png">
+          <img src="foto.jpg" alt="Fotografia Principal" class="photo-avatar" width="220" height="220" loading="eager"
+            decoding="async">
+        </picture>
 
-    <!-- ── Manual Instant Link Button ── -->
-    <section class="action-section">
-      <a href="https://t.me/zezemariabot?start=linkbio2" class="btn btn--vip" id="btn-vip-direct" rel="noopener noreferrer">
-        <span class="btn-icon">
-          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Sticker Inferior de Verificação -->
+        <div class="photo-sticker-bottom">
+          <svg class="verified-icon" viewBox="0 0 24 24">
             <path
-              d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z">
-            </path>
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
           </svg>
-        </span>
-        ACESSAR TELEGRAM VIP AGORA
-      </a>
-      <p class="fallback-text">Não foi redirecionado automaticamente? Clique acima.</p>
+          <span>PERFIL OFICIAL</span>
+        </div>
+
+        <!-- Estrela Metalizada Y2K ao Redor -->
+        <div class="photo-sparkle-acc" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="100%" height="100%">
+            <path d="M20 0 L23 15 L38 20 L23 25 L20 40 L17 25 L2 20 L17 15 Z" fill="#ffffff"
+              filter="drop-shadow(0 0 4px #ff2a85)" />
+          </svg>
+        </div>
+      </div>
     </section>
 
-    <!-- ── Footer ── -->
-    <footer class="footer">
-      <span class="footer-text">🔒 Ambiente 100% Seguro &amp; Criptografado</span>
+    <!-- 3. TÍTULO PRINCIPAL: "ESCOLHA SEU ACESSO" -->
+    <section class="title-section">
+      <div class="editorial-headline">
+        <div class="title-row-top">
+          <span class="word-escolha">ESCOLHA</span>
+          <span class="word-seu">SEU</span>
+        </div>
+        <div class="word-acesso-wrapper">
+          <span class="word-acesso">ACESSO</span>
+        </div>
+      </div>
+
+      <div class="title-tagline">
+        <span>✨</span>
+        <span>SELECIONE UMA DAS OPÇÕES ABAIXO</span>
+        <span>✨</span>
+      </div>
+    </section>
+
+    <!-- 4. OS TRÊS BOTÕES DE ACESSO -->
+    <nav class="buttons-container" aria-label="Opções de Acesso">
+
+      <!-- BOTÃO 1: PRÉVIAS TELEGRAM (DESTAQUE PRINCIPAL) -->
+      <a id="btn-telegram" href="https://t.me/seucanal" target="_blank" rel="noopener noreferrer"
+        class="access-btn btn-telegram">
+        <span class="btn-tag">GRÁTIS</span>
+        <div class="btn-content-left">
+          <div class="btn-icon-wrapper">
+            <!-- Ícone Telegram -->
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+            </svg>
+          </div>
+          <div class="btn-texts">
+            <span class="btn-title">PRÉVIAS TELEGRAM</span>
+            <span class="btn-subtitle">Canal Aberto • Fotos & Vídeos</span>
+          </div>
+        </div>
+        <div class="btn-arrow-right" aria-hidden="true">
+          <svg class="btn-arrow-svg" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </a>
+
+      <!-- BOTÃO 2: CONTEÚDO EXCLUSIVO (MAGENTA VIP PREMIUM) -->
+      <a id="btn-exclusivo" href="#" target="_blank" rel="noopener noreferrer" class="access-btn btn-exclusivo">
+        <span class="btn-tag">VIP 🔥</span>
+        <div class="btn-content-left">
+          <div class="btn-icon-wrapper">
+            <!-- Ícone Cadeado / Estrela VIP -->
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+            </svg>
+          </div>
+          <div class="btn-texts">
+            <span class="btn-title">CONTEÚDO EXCLUSIVO</span>
+            <span class="btn-subtitle">Acesso VIP Completo • Sem Censura</span>
+          </div>
+        </div>
+        <div class="btn-arrow-right" aria-hidden="true">
+          <svg class="btn-arrow-svg" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </a>
+
+      <!-- BOTÃO 3: NÃO TEM TELEGRAM? (BRANCO & ROSA - ALTERNATIVA) -->
+      <a id="btn-alternativo" href="#" class="access-btn btn-alternativo">
+        <span class="btn-tag">OPÇÃO B</span>
+        <div class="btn-content-left">
+          <div class="btn-icon-wrapper">
+            <!-- Ícone Smartphone / Pergunta -->
+            <svg class="btn-icon-svg" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-4.2-7.2h2.4v-1.6c0-1.33-1.07-2.4-2.4-2.4s-2.4 1.07-2.4 2.4h1.6c0-.44.36-.8.8-.8s.8.36.8.8v.8h-.8c-.44 0-.8.36-.8.8v1.6h1.6v-.8zm-.8 3.2h1.6v1.6H12v-1.6z" />
+            </svg>
+          </div>
+          <div class="btn-texts">
+            <span class="btn-title">NÃO TEM TELEGRAM?</span>
+            <span class="btn-subtitle">Acesse pelo WhatsApp / Navegador</span>
+          </div>
+        </div>
+        <div class="btn-arrow-right" aria-hidden="true">
+          <svg class="btn-arrow-svg" viewBox="0 0 24 24">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"
+              stroke-linejoin="round" />
+          </svg>
+        </div>
+      </a>
+
+    </nav>
+
+    <!-- 5. PROVA SOCIAL: VISITANTES EM TEMPO REAL -->
+    <div class="social-proof-bar">
+      <div class="social-avatars-group" aria-hidden="true">
+        <span class="mini-avatar" style="background:#ff2a85;"></span>
+        <span class="mini-avatar" style="background:#d81b60;"></span>
+        <span class="mini-avatar" style="background:#ffd700;"></span>
+      </div>
+      <p class="social-text">
+        <span class="social-count" id="online-counter">187</span> pessoas escolheram o acesso hoje
+      </p>
+    </div>
+
+    <!-- 6. FOOTER: SELOS DE SEGURANÇA E BARCODE EDITORIAL -->
+    <footer class="page-footer">
+      <div class="security-badges">
+        <div class="sec-item">
+          <svg class="sec-icon" viewBox="0 0 24 24">
+            <path
+              d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z" />
+          </svg>
+          <span>SSL 100% Seguro</span>
+        </div>
+        <div class="sec-item">
+          <svg class="sec-icon" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
+          </svg>
+          <span>Apenas Maiores 18+</span>
+        </div>
+        <div class="sec-item">
+          <svg class="sec-icon" viewBox="0 0 24 24">
+            <path
+              d="M20 4H4c-1.11 0-1.99.89-1.99 2L2 18c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H4v-6h16v6zm0-10H4V6h16v2z" />
+          </svg>
+          <span>Fatura Discreta</span>
+        </div>
+      </div>
+
+      <!-- Cartão com Código de Barras Editorial Y2K -->
+      <div class="editorial-barcode-card" aria-hidden="true">
+        <svg class="barcode-svg" viewBox="0 0 140 28" preserveAspectRatio="none">
+          <rect x="0" y="0" width="3" height="28" fill="#0a0a0c" />
+          <rect x="6" y="0" width="1" height="28" fill="#0a0a0c" />
+          <rect x="10" y="0" width="4" height="28" fill="#0a0a0c" />
+          <rect x="18" y="0" width="2" height="28" fill="#0a0a0c" />
+          <rect x="23" y="0" width="5" height="28" fill="#0a0a0c" />
+          <rect x="31" y="0" width="1" height="28" fill="#0a0a0c" />
+          <rect x="35" y="0" width="3" height="28" fill="#0a0a0c" />
+          <rect x="42" y="0" width="2" height="28" fill="#0a0a0c" />
+          <rect x="48" y="0" width="4" height="28" fill="#0a0a0c" />
+          <rect x="55" y="0" width="2" height="28" fill="#0a0a0c" />
+          <rect x="60" y="0" width="1" height="28" fill="#0a0a0c" />
+          <rect x="64" y="0" width="5" height="28" fill="#0a0a0c" />
+          <rect x="72" y="0" width="2" height="28" fill="#0a0a0c" />
+          <rect x="78" y="0" width="3" height="28" fill="#0a0a0c" />
+          <rect x="84" y="0" width="1" height="28" fill="#0a0a0c" />
+          <rect x="88" y="0" width="4" height="28" fill="#0a0a0c" />
+          <rect x="95" y="0" width="2" height="28" fill="#0a0a0c" />
+          <rect x="100" y="0" width="3" height="28" fill="#0a0a0c" />
+          <rect x="106" y="0" width="6" height="28" fill="#0a0a0c" />
+          <rect x="115" y="0" width="1" height="28" fill="#0a0a0c" />
+          <rect x="119" y="0" width="4" height="28" fill="#0a0a0c" />
+          <rect x="126" y="0" width="2" height="28" fill="#0a0a0c" />
+          <rect x="131" y="0" width="5" height="28" fill="#0a0a0c" />
+          <rect x="138" y="0" width="2" height="28" fill="#0a0a0c" />
+        </svg>
+        <span class="barcode-label">OFFICIAL // VIP-2026</span>
+      </div>
+
+      <p class="footer-copy">
+        © 2026 Todos os direitos reservados. Conteúdo protegido por direitos autorais.
+      </p>
     </footer>
 
   </main>
 
-  <!-- ── 2-Second Redirection Script ── -->
-  <script>
-    (function () {
-      const TARGET_URL = "https://t.me/zezemariabot?start=linkbio2";
-      const DURATION = 2000; // 2 segundos exatos
-      let startTime = null;
+  <!-- ====================================================================
+       MODAL DE ACESSO ALTERNATIVO (NÃO TEM TELEGRAM)
+       ==================================================================== -->
+  <div id="modal-overlay" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <button id="modal-close-btn" class="modal-close-btn" aria-label="Fechar janela">×</button>
 
-      const progressFill = document.getElementById("progress-fill");
-      const progressTrack = document.getElementById("progress-wrapper");
-      const percentageText = document.getElementById("load-percentage");
-      const statusStep = document.getElementById("status-step");
-      const countdownSec = document.getElementById("countdown-seconds");
-      const directBtn = document.getElementById("btn-vip-direct");
+      <div style="font-size: 2rem;">💬</div>
 
-      let hasRedirected = false;
+      <h2 id="modal-title" class="modal-title">COMO DESEJA ACESSAR?</h2>
 
-      function doRedirect() {
-        if (hasRedirected) return;
-        hasRedirected = true;
-        window.location.href = TARGET_URL;
-      }
+      <p class="modal-desc">
+        Não se preocupe se você não tem o aplicativo do Telegram instalado! Escolha uma das opções abaixo:
+      </p>
 
-      // Se o usuário clicar manualmente no botão, cancela animação e redireciona direto
-      if (directBtn) {
-        directBtn.addEventListener("click", function () {
-          hasRedirected = true;
-        });
-      }
+      <div class="modal-options-list">
+        <a id="modal-btn-wa" href="#" target="_blank" rel="noopener noreferrer" class="modal-btn modal-btn-wa">
+          <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24">
+            <path
+              d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-5.46-4.45-9.92-9.91-9.92zM12.04 20.12c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31c-.82-1.31-1.26-2.83-1.26-4.39 0-4.54 3.7-8.24 8.24-8.24 4.55 0 8.24 3.7 8.24 8.24 0 4.54-3.7 8.25-8.23 8.25zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.12.17 1.77 2.7 4.29 3.79.6.26 1.07.41 1.44.53.61.19 1.16.17 1.6.1 1.05-.16 2.05-.84 2.34-1.65.29-.81.29-1.5.2-1.65-.08-.14-.24-.23-.49-.35z" />
+          </svg>
+          <span>Receber Acesso no WhatsApp</span>
+        </a>
 
-      function step(timestamp) {
-        if (!startTime) startTime = timestamp;
-        const elapsed = timestamp - startTime;
-        const progress = Math.min(elapsed / DURATION, 1);
-        const percentVal = Math.floor(progress * 100);
+        <a id="modal-btn-browser" href="#" target="_blank" rel="noopener noreferrer"
+          class="modal-btn modal-btn-browser">
+          <svg style="width: 20px; height: 20px; fill: currentColor;" viewBox="0 0 24 24">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z" />
+          </svg>
+          <span>Acessar Direto pelo Navegador</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
-        if (progressFill) {
-          progressFill.style.width = (progress * 100) + "%";
-        }
-        if (progressTrack) {
-          progressTrack.setAttribute("aria-valuenow", percentVal);
-        }
-        if (percentageText) {
-          percentageText.textContent = percentVal + "%";
-        }
-
-        // Transição de mensagens durante os 2 segundos
-        if (progress < 0.35) {
-          if (statusStep) statusStep.textContent = "Conectando ao servidor seguro...";
-          if (countdownSec) countdownSec.textContent = "2s";
-        } else if (progress < 0.75) {
-          if (statusStep) statusStep.textContent = "Validando acesso VIP de @zemariaon...";
-          if (countdownSec) countdownSec.textContent = "1s";
-        } else if (progress < 1) {
-          if (statusStep) statusStep.textContent = "Acesso VIP liberado! Abrindo Telegram...";
-          if (countdownSec) countdownSec.textContent = "0s";
-        } else {
-          if (statusStep) statusStep.textContent = "Redirecionando para o Telegram...";
-        }
-
-        if (progress < 1) {
-          requestAnimationFrame(step);
-        } else {
-          doRedirect();
-        }
-      }
-
-      requestAnimationFrame(step);
-
-      // Trava de segurança no timer de 2000ms
-      setTimeout(doRedirect, DURATION);
-    })();
-  </script>
+  <!-- Scripts Interativos -->
+  <script src="script.js"></script>
 </body>
 
 </html>
