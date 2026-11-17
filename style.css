@@ -1,1052 +1,616 @@
 /* ==========================================================================
-   PRESSel PREMIUM | PINK GLAM & Y2K EDITORIAL DESIGN
-   Estilo visual: Y2K, Glamour, Fashion, Digital Art & Streetwear Editorial
-   Paleta: Rosa Pink, Rosa Pastel, Magenta, Preto High-Contrast e Branco Puro
+   RED DARK PREMIUM — ESTILOS PRINCIPAIS
+   Zé Maria | Landing Page Oficial
    ========================================================================== */
 
 :root {
-  /* Cores Principais */
-  --color-pink-primary: #ff1493;    /* Deep Pink vibrante */
-  --color-pink-hot: #ff2a85;        /* Hot Pink luminoso */
-  --color-pink-pastel: #ffe4ec;     /* Rosa bebê / pastel suave */
-  --color-pink-glow: #ff66b2;       /* Glow rosado */
-  --color-magenta: #c2185b;         /* Magenta escuro luxury */
-  --color-magenta-deep: #880e4f;    /* Berry fuchsia profundo */
-  --color-purple-accent: #9c27b0;   /* Roxo glam Y2K */
-  
-  /* Cores Neutras de Alto Contraste */
-  --color-black: #0a0a0c;           /* Preto absoluto editorial */
-  --color-black-card: #141217;      /* Preto profundo para sombras */
-  --color-white: #ffffff;           /* Branco puro */
-  --color-yellow-accent: #ffe600;   /* Amarelo neon para stickers */
-  
-  /* Sombras Brutalistas / Stickers Y2K */
-  --shadow-sticker: 4px 4px 0px var(--color-black);
-  --shadow-sticker-lg: 6px 6px 0px var(--color-black);
-  --shadow-sticker-btn: 0px 7px 0px var(--color-black);
-  --shadow-glow-pink: 0 0 35px rgba(255, 42, 133, 0.45);
-  --shadow-glow-magenta: 0 0 35px rgba(194, 24, 91, 0.45);
-  
-  /* Tipografia */
-  --font-display: 'Syne', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Impact, sans-serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-editorial: 'Playfair Display', Georgia, serif;
+  --bg-color: #050505;
+  --bg-card: #0d0d0d;
+  --red-primary: #F00000;
+  --red-neon: #FF1A1A;
+  --red-dark: #990000;
+  --red-glow: rgba(240, 0, 0, 0.55);
+  --red-glow-subtle: rgba(240, 0, 0, 0.2);
+  --green-online: #00E676;
+  --green-glow: rgba(0, 230, 118, 0.6);
+  --text-white: #FFFFFF;
+  --text-muted: #A0A0A0;
+  --font-main: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Space Grotesk', monospace;
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius-card: 16px;
 }
 
-/* Reset Básico */
+/* Reset Moderno */
 *, *::before, *::after {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  height: 100%;
+html, body {
+  width: 100%;
+  min-height: 100%;
+  background-color: var(--bg-color);
+  color: var(--text-white);
+  font-family: var(--font-main);
+  overflow-x: hidden;
+  position: relative;
 }
 
 body {
   min-height: 100vh;
   min-height: 100dvh;
-  font-family: var(--font-body);
-  background-color: #ff3385;
-  color: var(--color-white);
-  overflow-x: hidden;
-  position: relative;
   display: flex;
+  flex-direction: column;
+  align-items: center;
   justify-content: center;
-  align-items: flex-start;
-  padding: 0;
-  margin: 0;
-  line-height: 1.4;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+  padding: 32px 18px;
 }
 
 /* ==========================================================================
-   FUNDO TEXTURIZADO COM GRAIN, GRADIENTE E AMBIENT GLOW
+   ILUMINAÇÃO ATMOSFÉRICA & GLOW
    ========================================================================== */
-.bg-canvas {
+
+.ambient-glow {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  border-radius: 50%;
+  filter: blur(80px);
+}
+
+.top-glow {
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 480px;
+  height: 340px;
+  background: radial-gradient(circle, rgba(240, 0, 0, 0.32) 0%, rgba(240, 0, 0, 0.08) 50%, transparent 75%);
+}
+
+.center-glow {
+  top: 35%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(240, 0, 0, 0.12) 0%, transparent 70%);
+}
+
+.bottom-glow {
+  bottom: -150px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 450px;
+  height: 280px;
+  background: radial-gradient(circle, rgba(240, 0, 0, 0.22) 0%, transparent 70%);
+}
+
+/* ==========================================================================
+   TEXTURA UNDERGROUND (HALFTONE & NOISE)
+   ========================================================================== */
+
+/* Padrão Halftone pontilhado discreto */
+.bg-halftone {
   position: fixed;
   top: 0;
   left: 0;
-  width: 100vw;
-  height: 100vh;
-  z-index: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-  overflow: hidden;
-  background: 
-    radial-gradient(circle at 50% 10%, #ff66b2 0%, #ff1493 30%, #c2185b 65%, #4a0028 100%);
+  z-index: 2;
+  background-image: radial-gradient(rgba(240, 0, 0, 0.07) 1.2px, transparent 1.2px);
+  background-size: 20px 20px;
+  mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.3) 100%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0,0,0,1) 40%, rgba(0,0,0,0.3) 100%);
 }
 
-/* Efeito de Textura Granulada (Film Grain Y2K) */
-.bg-grain {
-  position: absolute;
+/* Grão de Ruído de Filme (Film Noise Texture) */
+.bg-noise {
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.18;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 3;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
   background-repeat: repeat;
 }
 
-/* Halftones / Padrão de Pontos Retrô Y2K */
-.bg-dots {
-  position: absolute;
+/* Canvas de Partículas / Embers */
+#particles-canvas {
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  opacity: 0.08;
-  background-image: radial-gradient(#ffffff 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
-}
-
-/* Feixes de Brilho Dinâmicos */
-.bg-glow-orb-1 {
-  position: absolute;
-  width: 380px;
-  height: 380px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(255, 42, 133, 0.4) 40%, transparent 70%);
-  top: -80px;
-  left: 50%;
-  transform: translateX(-50%);
-  filter: blur(40px);
-  animation: pulseGlow 5s ease-in-out infinite alternate;
-}
-
-.bg-glow-orb-2 {
-  position: absolute;
-  width: 320px;
-  height: 320px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 0, 128, 0.5) 0%, rgba(136, 14, 79, 0.4) 50%, transparent 75%);
-  bottom: 10%;
-  left: 50%;
-  transform: translateX(-50%);
-  filter: blur(50px);
-  animation: pulseGlow 7s ease-in-out infinite alternate-reverse;
-}
-
-@keyframes pulseGlow {
-  0% { transform: translateX(-50%) scale(0.92); opacity: 0.6; }
-  100% { transform: translateX(-50%) scale(1.12); opacity: 0.95; }
-}
-
-/* ==========================================================================
-   ESTRELAS E ELEMENTOS FLUTUANTES Y2K (SPARKLES & CHROME STARS)
-   ========================================================================== */
-.floating-element {
-  position: absolute;
   pointer-events: none;
-  z-index: 10;
-  user-select: none;
-}
-
-.sparkle-star {
-  filter: drop-shadow(2px 2px 0px rgba(0, 0, 0, 0.4));
-  animation: twinkleStar 3.5s ease-in-out infinite;
-}
-
-.sparkle-1 { top: 70px; left: 8%; width: 26px; height: 26px; animation-delay: 0.2s; }
-.sparkle-2 { top: 180px; right: 10%; width: 34px; height: 34px; animation-delay: 1.1s; }
-.sparkle-3 { top: 320px; left: 6%; width: 22px; height: 22px; animation-delay: 2.3s; }
-.sparkle-4 { bottom: 180px; right: 8%; width: 28px; height: 28px; animation-delay: 0.7s; }
-.sparkle-5 { bottom: 80px; left: 10%; width: 24px; height: 24px; animation-delay: 1.8s; }
-
-@keyframes twinkleStar {
-  0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.85; }
-  50% { transform: scale(1.25) rotate(15deg); opacity: 1; filter: drop-shadow(0 0 8px #ffffff); }
-}
-
-/* ==========================================================================
-   CONTAINER PRINCIPAL (MOBILE FIRST, EDITORIAL LAYOUT)
-   ========================================================================== */
-.page-wrapper {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 480px;
-  min-height: 100vh;
-  min-height: 100dvh;
-  margin: 0 auto;
-  padding: 20px 18px 45px 18px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-start;
-}
-
-/* ==========================================================================
-   TOP BAR: LIVE BADGE & STATUS
-   ========================================================================== */
-.top-header {
-  width: 100%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-  gap: 10px;
-}
-
-.badge-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 800;
-  letter-spacing: 0.8px;
-  text-transform: uppercase;
-  border: 2px solid var(--color-black);
-  box-shadow: 2px 2px 0px var(--color-black);
-}
-
-.badge-live {
-  background-color: var(--color-white);
-  color: var(--color-black);
-}
-
-.pulse-indicator {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background-color: #00e676;
-  box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.7);
-  animation: pulseGreen 1.8s infinite;
-}
-
-@keyframes pulseGreen {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 230, 118, 0.8); }
-  70% { transform: scale(1); box-shadow: 0 0 0 7px rgba(0, 230, 118, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(0, 230, 118, 0); }
-}
-
-.badge-vip {
-  background-color: var(--color-yellow-accent);
-  color: var(--color-black);
-  transform: rotate(-1.5deg);
-}
-
-/* ==========================================================================
-   HEAD HERO: FOTOGRAFIA PRINCIPAL COM DECORAÇÃO Y2K GLAM
-   ========================================================================== */
-.hero-photo-section {
-  position: relative;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin-top: 6px;
-  margin-bottom: 22px;
-}
-
-/* Halo de Luz e Anel Decorativo Atrás da Foto */
-.photo-aura {
-  position: absolute;
-  width: 250px;
-  height: 250px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.6) 0%, rgba(255, 42, 133, 0.5) 45%, transparent 72%);
-  filter: blur(20px);
-  z-index: 1;
-}
-
-.photo-frame-container {
-  position: relative;
-  width: 220px;
-  height: 220px;
-  z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.photo-frame-container picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-}
-
-/* Moldura e Contorno Estilo Sticker 3D */
-.photo-avatar {
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  object-fit: cover;
-  display: block;
-  border: 4px solid var(--color-white);
-  outline: 3px solid var(--color-black);
-  box-shadow: 
-    var(--shadow-sticker-lg),
-    0 0 25px rgba(255, 42, 133, 0.5);
-  background-color: #1a0815;
-  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.photo-avatar:hover {
-  transform: scale(1.03) rotate(1deg);
-}
-
-/* Stickers Sobrepostos ao Redor da Imagem */
-.photo-sticker-top {
-  position: absolute;
-  top: -6px;
-  left: -8px;
-  z-index: 3;
-  background: var(--color-yellow-accent);
-  color: var(--color-black);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  padding: 4px 10px;
-  border: 2px solid var(--color-black);
-  border-radius: 6px;
-  box-shadow: 3px 3px 0px var(--color-black);
-  transform: rotate(-10deg);
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  animation: floatSticker 4s ease-in-out infinite;
-}
-
-.photo-sticker-bottom {
-  position: absolute;
-  bottom: 0px;
-  right: -6px;
-  z-index: 3;
-  background: var(--color-white);
-  color: var(--color-black);
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 800;
-  padding: 5px 12px;
-  border: 2px solid var(--color-black);
-  border-radius: 999px;
-  box-shadow: 3px 3px 0px var(--color-black);
-  transform: rotate(6deg);
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  animation: floatStickerRev 4.5s ease-in-out infinite;
-}
-
-.verified-icon {
-  width: 14px;
-  height: 14px;
-  fill: #00b0ff;
-}
-
-.photo-sparkle-acc {
-  position: absolute;
-  top: 15px;
-  right: -12px;
   z-index: 4;
-  width: 32px;
-  height: 32px;
-  animation: spinSlow 12s linear infinite;
-}
-
-@keyframes floatSticker {
-  0%, 100% { transform: translateY(0) rotate(-10deg); }
-  50% { transform: translateY(-4px) rotate(-8deg); }
-}
-
-@keyframes floatStickerRev {
-  0%, 100% { transform: translateY(0) rotate(6deg); }
-  50% { transform: translateY(-4px) rotate(8deg); }
-}
-
-@keyframes spinSlow {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
 }
 
 /* ==========================================================================
-   TÍTULO PRINCIPAL: "ESCOLHA SEU ACESSO" (EDITORIAL HIGH CONTRAST)
+   CONTAINER PRINCIPAL
    ========================================================================== */
-.title-section {
-  width: 100%;
-  text-align: center;
-  margin-bottom: 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-}
 
-.editorial-headline {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  width: 100%;
-}
-
-/* Palavra 1: ESCOLHA (Caixa Preta com Borda Branca) */
-.title-row-top {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-}
-
-.word-escolha {
-  display: inline-block;
-  background-color: var(--color-black);
-  color: var(--color-white);
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 6.2vw, 2.1rem);
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  padding: 4px 18px;
-  border-radius: 8px;
-  border: 2.5px solid var(--color-white);
-  box-shadow: 3px 3px 0px var(--color-black);
-  transform: rotate(-2deg);
-}
-
-/* Palavra 2: SEU (Glam Cursive / High Fashion Accent) */
-.word-seu {
-  display: inline-block;
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-size: clamp(1.7rem, 6.5vw, 2.3rem);
-  font-weight: 900;
-  color: var(--color-pink-pastel);
-  text-shadow: 
-    2px 2px 0px var(--color-black),
-    -1px -1px 0px var(--color-black),
-    1px -1px 0px var(--color-black),
-    -1px 1px 0px var(--color-black);
-  transform: rotate(4deg) translateY(-2px);
-  margin-left: -2px;
-}
-
-/* Palavra 3: ACESSO (Tipografia Gigante Y2K com Contorno & Sombra) */
-.word-acesso-wrapper {
+.page-container {
   position: relative;
-  display: inline-block;
-  margin-top: 1px;
-}
-
-.word-acesso {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 10.5vw, 3.4rem);
-  font-weight: 900;
-  text-transform: uppercase;
-  letter-spacing: 3px;
-  line-height: 1;
-  color: var(--color-white);
-  text-shadow: 
-    3px 3px 0px var(--color-black),
-    6px 6px 0px rgba(10, 10, 12, 0.7);
-  -webkit-text-stroke: 2.5px var(--color-black);
-  display: block;
-}
-
-/* Subtítulo / Instrução */
-.title-tagline {
-  margin-top: 6px;
-  font-family: var(--font-body);
-  font-size: 0.78rem;
-  font-weight: 800;
-  letter-spacing: 0.6px;
-  text-transform: uppercase;
-  color: var(--color-pink-pastel);
-  background: rgba(10, 10, 12, 0.35);
-  backdrop-filter: blur(6px);
-  padding: 5px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.3);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-}
-
-/* ==========================================================================
-   OS TRÊS BOTÕES DE ACESSO (VERTICAIS, IMPACTANTES, RESPONSIVOS)
-   ========================================================================== */
-.buttons-container {
+  z-index: 10;
   width: 100%;
   max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   PERFIL NO TOPO
+   ========================================================================== */
+
+.profile-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  margin-bottom: 32px;
+  width: 100%;
+  opacity: 0;
+  transform: translateY(18px);
+  animation: entranceFadeUp 0.8s var(--ease-spring) 0.1s forwards;
+}
+
+/* Avatar com Neon Glow */
+.avatar-container {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  margin-bottom: 20px;
+}
+
+.avatar-neon-ring {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 0, 0, 0.4) 0%, transparent 70%);
+  filter: blur(10px);
+  animation: neonBreathe 3.5s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.avatar-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2.5px solid var(--red-primary);
+  box-shadow: 
+    0 0 20px var(--red-glow),
+    0 0 45px rgba(240, 0, 0, 0.28),
+    inset 0 0 16px rgba(240, 0, 0, 0.35);
+  overflow: hidden;
+  background-color: #000;
+  transition: transform 0.4s var(--ease-spring), box-shadow 0.4s ease;
+}
+
+.avatar-container:hover .avatar-frame {
+  transform: scale(1.04);
+  box-shadow: 
+    0 0 30px var(--red-neon),
+    0 0 60px rgba(240, 0, 0, 0.45),
+    inset 0 0 20px rgba(240, 0, 0, 0.45);
+}
+
+.avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* Nome Zé Maria */
+.profile-name {
+  font-size: 1.95rem;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-white);
+  line-height: 1.15;
+  margin-bottom: 10px;
+  text-shadow: 
+    0 0 20px rgba(240, 0, 0, 0.45),
+    0 2px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* Status Online */
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  background: rgba(0, 230, 118, 0.06);
+  border: 1px solid rgba(0, 230, 118, 0.25);
+  border-radius: 9999px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 0 15px rgba(0, 230, 118, 0.1);
+}
+
+.status-dot-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 10px;
+  height: 10px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--green-online);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--green-online), 0 0 16px var(--green-glow);
+  z-index: 2;
+}
+
+.status-dot-ping {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background-color: var(--green-online);
+  opacity: 0.75;
+  animation: radarPing 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+  z-index: 1;
+}
+
+.status-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--green-online);
+  text-transform: lowercase;
+  line-height: 1;
+}
+
+/* ==========================================================================
+   SEÇÃO DE BOTÕES PRINCIPAIS
+   ========================================================================== */
+
+.links-section {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 16px;
-  margin-bottom: 24px;
+  margin-bottom: 38px;
 }
 
 /* Estilo Base dos Botões */
-.access-btn {
+.btn-card {
   position: relative;
+  display: block;
   width: 100%;
+  text-decoration: none;
+  border-radius: var(--radius-card);
+  padding: 16px 18px;
+  min-height: 76px;
+  overflow: hidden;
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease, border-color 0.3s ease;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+}
+
+.btn-card:active {
+  transform: translateY(1px) scale(0.985);
+}
+
+.btn-inner {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  text-decoration: none;
-  padding: 16px 20px;
-  border-radius: 18px;
-  border: 3.5px solid var(--color-black);
-  cursor: pointer;
-  user-select: none;
-  overflow: hidden;
-  transition: 
-    transform 0.18s cubic-bezier(0.2, 0, 0, 1),
-    box-shadow 0.18s cubic-bezier(0.2, 0, 0, 1),
-    background 0.25s ease;
-}
-
-/* Efeito de Clique Tátil Brutalista */
-.access-btn:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 0px var(--color-black);
-}
-
-.access-btn:active {
-  transform: translateY(3px);
-  box-shadow: 0 3px 0px var(--color-black) !important;
-}
-
-/* Efeito de Feixe de Luz Glossy (Shimmer) */
-.access-btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -120%;
-  width: 80%;
-  height: 100%;
-  background: linear-gradient(
-    90deg, 
-    transparent 0%, 
-    rgba(255, 255, 255, 0.32) 50%, 
-    transparent 100%
-  );
-  transform: skewX(-25deg);
-  transition: none;
-  pointer-events: none;
-}
-
-.access-btn:hover::before {
-  animation: shineSweep 1.1s ease-in-out;
-}
-
-@keyframes shineSweep {
-  0% { left: -120%; }
-  100% { left: 160%; }
-}
-
-/* Mini Tag de Destaque no Topo do Botão */
-.btn-tag {
-  position: absolute;
-  top: -8px;
-  right: 22px;
-  padding: 2px 10px;
-  border-radius: 6px;
-  font-family: var(--font-display);
-  font-size: 0.65rem;
-  font-weight: 900;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  border: 2px solid var(--color-black);
-  box-shadow: 2px 2px 0px var(--color-black);
-  z-index: 2;
-}
-
-/* Conteúdo Interno do Botão */
-.btn-content-left {
-  display: flex;
-  align-items: center;
   gap: 14px;
 }
 
 .btn-icon-wrapper {
+  flex-shrink: 0;
   width: 48px;
   height: 48px;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
-  flex-shrink: 0;
-  border: 2.5px solid var(--color-black);
-  box-shadow: 2px 2px 0px var(--color-black);
-  transition: transform 0.25s ease;
+  transition: transform 0.3s var(--ease-spring);
 }
 
-.access-btn:hover .btn-icon-wrapper {
-  transform: scale(1.08) rotate(-4deg);
-}
-
-.btn-icon-svg {
-  width: 24px;
-  height: 24px;
-}
-
-.btn-texts {
+.btn-text-group {
+  flex-grow: 1;
   display: flex;
   flex-direction: column;
+  justify-content: center;
+  gap: 3px;
   text-align: left;
 }
 
 .btn-title {
-  font-family: var(--font-display);
-  font-size: 1.12rem;
+  font-size: 1.05rem;
   font-weight: 900;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
-  line-height: 1.15;
+  line-height: 1.2;
 }
 
 .btn-subtitle {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  font-weight: 700;
-  margin-top: 2px;
-  opacity: 0.92;
+  font-size: 0.8rem;
+  font-weight: 500;
+  line-height: 1.25;
 }
 
-.btn-arrow-right {
+.btn-arrow {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--color-black);
-  color: var(--color-white);
-  flex-shrink: 0;
-  transition: transform 0.2s ease;
+  opacity: 0.75;
+  transition: transform 0.3s var(--ease-spring), opacity 0.3s ease;
 }
 
-.access-btn:hover .btn-arrow-right {
+.btn-card:hover .btn-arrow {
   transform: translateX(4px);
+  opacity: 1;
 }
 
-.btn-arrow-svg {
-  width: 14px;
-  height: 14px;
-  fill: currentColor;
+.btn-card:hover .btn-icon-wrapper {
+  transform: scale(1.08);
 }
 
-/* --------------------------------------------------------------------------
-   BOTÃO 1: PRÉVIAS TELEGRAM (ROSA PINK VIBRANTE - PRINCIPAL)
-   -------------------------------------------------------------------------- */
+/* ==========================================================================
+   BOTÃO 1 — TELEGRAM (VERMELHO INTENSO & GLOW)
+   ========================================================================== */
+
 .btn-telegram {
-  background: linear-gradient(135deg, #ff1493 0%, #ff2e93 60%, #e60067 100%);
-  color: var(--color-white);
-  box-shadow: var(--shadow-sticker-btn), 0 10px 22px rgba(255, 20, 147, 0.45);
-  border-color: var(--color-black);
+  background: linear-gradient(135deg, #FF1E1E 0%, #F00000 48%, #BE0000 100%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 
+    0 6px 26px var(--red-glow),
+    0 0 45px rgba(240, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: entranceFadeUp 0.8s var(--ease-spring) 0.25s forwards;
 }
 
-.btn-telegram .btn-tag {
-  background: var(--color-yellow-accent);
-  color: var(--color-black);
+/* Shimmer de luz */
+.btn-telegram .btn-shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  animation: shimmerSweep 5s infinite ease-in-out;
 }
 
 .btn-telegram .btn-icon-wrapper {
-  background-color: var(--color-white);
-  color: #0088cc;
+  background: rgba(0, 0, 0, 0.45);
+  border: 1px solid rgba(0, 0, 0, 0.6);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
 }
 
 .btn-telegram .btn-title {
-  color: var(--color-white);
-  text-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.35);
+  color: #FFFFFF;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 
 .btn-telegram .btn-subtitle {
-  color: var(--color-pink-pastel);
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
 }
 
-.btn-telegram .btn-arrow-right {
-  background-color: var(--color-white);
-  color: var(--color-black);
+.btn-telegram .btn-arrow {
+  color: #FFFFFF;
 }
 
-/* Animação de pulso no botão principal */
-.btn-telegram {
-  animation: subtlePulse 3s ease-in-out infinite;
-}
-
-@keyframes subtlePulse {
-  0%, 100% { box-shadow: var(--shadow-sticker-btn), 0 8px 20px rgba(255, 20, 147, 0.4); }
-  50% { box-shadow: var(--shadow-sticker-btn), 0 12px 28px rgba(255, 20, 147, 0.7); }
-}
-
-/* --------------------------------------------------------------------------
-   BOTÃO 2: CONTEÚDO EXCLUSIVO (MAGENTA VIP - PREMIUM LOOK)
-   -------------------------------------------------------------------------- */
-.btn-exclusivo {
-  background: linear-gradient(135deg, #b01257 0%, #d81b60 50%, #880e4f 100%);
-  color: var(--color-white);
-  box-shadow: var(--shadow-sticker-btn), 0 10px 22px rgba(176, 18, 87, 0.4);
-  border-color: var(--color-black);
-}
-
-.btn-exclusivo .btn-tag {
-  background: #ff007f;
-  color: var(--color-white);
-  border-color: var(--color-black);
-}
-
-.btn-exclusivo .btn-icon-wrapper {
-  background: linear-gradient(135deg, #ffd700 0%, #ffaa00 100%);
-  color: var(--color-black);
-}
-
-.btn-exclusivo .btn-title {
-  color: var(--color-white);
-  text-shadow: 1.5px 1.5px 0px rgba(0, 0, 0, 0.35);
-}
-
-.btn-exclusivo .btn-subtitle {
-  color: #ffd6e7;
-}
-
-.btn-exclusivo .btn-arrow-right {
-  background-color: var(--color-white);
-  color: var(--color-black);
-}
-
-/* --------------------------------------------------------------------------
-   BOTÃO 3: NÃO TEM TELEGRAM? (BRANCO COM DETALHES ROSA PINK - ALTERNATIVA)
-   -------------------------------------------------------------------------- */
-.btn-alternativo {
-  background: var(--color-white);
-  color: var(--color-black);
-  box-shadow: var(--shadow-sticker-btn), 0 8px 18px rgba(0, 0, 0, 0.2);
-  border-color: var(--color-black);
-}
-
-.btn-alternativo .btn-tag {
-  background: var(--color-black);
-  color: var(--color-white);
-}
-
-.btn-alternativo .btn-icon-wrapper {
-  background: var(--color-pink-pastel);
-  color: var(--color-pink-primary);
-}
-
-.btn-alternativo .btn-title {
-  color: var(--color-black);
-}
-
-.btn-alternativo .btn-subtitle {
-  color: #ff007f;
-  font-weight: 800;
-}
-
-.btn-alternativo .btn-arrow-right {
-  background-color: var(--color-black);
-  color: var(--color-white);
-}
-
-/* ==========================================================================
-   PROVA SOCIAL / CONTADOR DINÂMICO DE VISITANTES
-   ========================================================================== */
-.social-proof-bar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  background: rgba(10, 10, 12, 0.55);
-  backdrop-filter: blur(8px);
-  padding: 8px 18px;
-  border-radius: 999px;
-  border: 2px solid var(--color-black);
-  box-shadow: 3px 3px 0px var(--color-black);
-  margin-bottom: 22px;
-}
-
-.social-avatars-group {
-  display: flex;
-  align-items: center;
-}
-
-.mini-avatar {
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  border: 1.5px solid var(--color-white);
-  margin-left: -6px;
-  object-fit: cover;
-  background: var(--color-pink-hot);
-}
-
-.mini-avatar:first-child {
-  margin-left: 0;
-}
-
-.social-text {
-  font-size: 0.73rem;
-  font-weight: 700;
-  color: var(--color-white);
-  letter-spacing: 0.3px;
-}
-
-.social-count {
-  color: var(--color-yellow-accent);
-  font-weight: 900;
-}
-
-/* ==========================================================================
-   FOOTER EDITORIAL / SELOS DE SEGURANÇA E BARCODE Y2K
-   ========================================================================== */
-.page-footer {
-  width: 100%;
-  max-width: 420px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 12px;
-  margin-top: auto;
-  padding-top: 10px;
-}
-
-.security-badges {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 14px;
-  flex-wrap: wrap;
-}
-
-.sec-item {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 0.68rem;
-  font-weight: 800;
-  color: var(--color-pink-pastel);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.sec-icon {
-  width: 13px;
-  height: 13px;
-  fill: currentColor;
-}
-
-/* Código de Barras Editorial Y2K */
-.editorial-barcode-card {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  background: rgba(255, 255, 255, 0.88);
-  padding: 8px 16px;
-  border-radius: 8px;
-  border: 2px solid var(--color-black);
-  box-shadow: 2px 2px 0px var(--color-black);
-}
-
-.barcode-svg {
-  height: 26px;
-  width: 140px;
-  filter: contrast(150%);
-}
-
-.barcode-label {
-  font-family: monospace;
-  font-size: 0.62rem;
-  font-weight: 800;
-  color: var(--color-black);
-  letter-spacing: 1.5px;
-}
-
-.footer-copy {
-  font-size: 0.65rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.7);
-  text-align: center;
-}
-
-/* ==========================================================================
-   MODAL / POPUP DE AJUDA ALTERNATIVA (OPÇÃO B - NÃO TEM TELEGRAM)
-   ========================================================================== */
-.modal-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background: rgba(10, 10, 12, 0.75);
-  backdrop-filter: blur(8px);
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.25s ease, visibility 0.25s ease;
-}
-
-.modal-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 380px;
-  background: var(--color-pink-pastel);
-  border: 3.5px solid var(--color-black);
-  border-radius: 20px;
-  box-shadow: 8px 8px 0px var(--color-black);
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 16px;
-  transform: scale(0.9) translateY(20px);
-  transition: transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-}
-
-.modal-overlay.active .modal-card {
-  transform: scale(1) translateY(0);
-}
-
-.modal-close-btn {
-  position: absolute;
-  top: -12px;
-  right: -12px;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  background: var(--color-white);
-  border: 2.5px solid var(--color-black);
-  box-shadow: 2px 2px 0px var(--color-black);
-  font-size: 1.1rem;
-  font-weight: 900;
-  color: var(--color-black);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-
-.modal-close-btn:hover {
-  transform: scale(1.1) rotate(90deg);
-}
-
-.modal-title {
-  font-family: var(--font-display);
-  font-size: 1.3rem;
-  font-weight: 900;
-  color: var(--color-black);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.modal-desc {
-  font-size: 0.82rem;
-  color: #333;
-  font-weight: 600;
-  line-height: 1.4;
-}
-
-.modal-options-list {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.modal-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 12px 18px;
-  border-radius: 12px;
-  font-family: var(--font-body);
-  font-size: 0.88rem;
-  font-weight: 800;
-  text-decoration: none;
-  border: 2.5px solid var(--color-black);
-  box-shadow: 3px 3px 0px var(--color-black);
-  transition: transform 0.15s ease;
-}
-
-.modal-btn:hover {
+.btn-telegram:hover {
   transform: translateY(-2px);
-  box-shadow: 4px 4px 0px var(--color-black);
-}
-
-.modal-btn-wa {
-  background-color: #25d366;
-  color: var(--color-white);
-}
-
-.modal-btn-browser {
-  background-color: var(--color-white);
-  color: var(--color-black);
+  box-shadow: 
+    0 10px 36px rgba(240, 0, 0, 0.75),
+    0 0 65px rgba(240, 0, 0, 0.45),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  filter: brightness(1.06);
 }
 
 /* ==========================================================================
-   RESPONSIVIDADE E ADAPTAÇÃO MOBILE / DESKTOP
+   BOTÃO 2 — WHATSAPP (PRETO COM BORDA VERMELHA)
    ========================================================================== */
+
+.btn-whatsapp {
+  background: linear-gradient(135deg, rgba(16, 16, 16, 0.95) 0%, rgba(8, 8, 8, 0.98) 100%);
+  border: 1.5px solid var(--red-primary);
+  box-shadow: 
+    0 6px 24px rgba(0, 0, 0, 0.8),
+    0 0 18px var(--red-glow-subtle),
+    inset 0 0 18px rgba(240, 0, 0, 0.08);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: entranceFadeUp 0.8s var(--ease-spring) 0.4s forwards;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-whatsapp .btn-icon-wrapper {
+  background: rgba(240, 0, 0, 0.12);
+  border: 1px solid rgba(240, 0, 0, 0.35);
+  color: #FF2B2B;
+  box-shadow: 0 0 15px rgba(240, 0, 0, 0.2);
+}
+
+.btn-whatsapp .btn-title {
+  color: var(--text-white);
+  letter-spacing: 0.05em;
+}
+
+.btn-whatsapp .btn-subtitle {
+  color: var(--text-muted);
+}
+
+.btn-whatsapp .btn-arrow {
+  color: var(--red-primary);
+}
+
+.btn-whatsapp:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(22, 12, 12, 0.98) 0%, rgba(12, 6, 6, 0.98) 100%);
+  border-color: var(--red-neon);
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.85),
+    0 0 32px rgba(240, 0, 0, 0.45),
+    inset 0 0 25px rgba(240, 0, 0, 0.18);
+}
+
+.btn-whatsapp:hover .btn-icon-wrapper {
+  background: rgba(240, 0, 0, 0.22);
+  border-color: var(--red-neon);
+  box-shadow: 0 0 20px rgba(240, 0, 0, 0.45);
+}
+
+/* ==========================================================================
+   RODAPÉ
+   ========================================================================== */
+
+.page-footer {
+  text-align: center;
+  opacity: 0;
+  transform: translateY(14px);
+  animation: entranceFadeUp 0.8s var(--ease-spring) 0.55s forwards;
+}
+
+.copyright {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: #555555;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.copyright:hover {
+  color: var(--red-primary);
+}
+
+/* ==========================================================================
+   ANIMAÇÕES CSS (@KEYFRAMES)
+   ========================================================================== */
+
+@keyframes entranceFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes neonBreathe {
+  0% {
+    opacity: 0.65;
+    filter: blur(8px);
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(14px);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes radarPing {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  80%, 100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    left: -120%;
+  }
+  25% {
+    left: 140%;
+  }
+  100% {
+    left: 140%;
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE (MOBILE FIRST AJUSTES)
+   ========================================================================== */
+
 @media (max-width: 380px) {
-  .page-wrapper {
-    padding: 16px 12px 35px 12px;
+  body {
+    padding: 24px 14px;
   }
-  
-  .photo-frame-container {
-    width: 190px;
-    height: 190px;
+
+  .avatar-container {
+    width: 104px;
+    height: 104px;
+    margin-bottom: 16px;
   }
-  
-  .photo-aura {
-    width: 210px;
-    height: 210px;
+
+  .profile-name {
+    font-size: 1.7rem;
   }
-  
+
+  .btn-card {
+    padding: 14px 15px;
+    min-height: 72px;
+  }
+
   .btn-title {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
-  
+
   .btn-subtitle {
-    font-size: 0.68rem;
+    font-size: 0.74rem;
   }
-  
+
   .btn-icon-wrapper {
     width: 42px;
     height: 42px;
   }
-  
-  .access-btn {
-    padding: 14px 16px;
-  }
 }
 
-@media (min-width: 768px) {
-  /* Em telas de desktop, a landing page fica emoldurada com aspecto de app mobile editorial */
-  body {
-    padding: 30px 0;
-  }
-  
-  .page-wrapper {
-    border: 4px solid var(--color-black);
-    border-radius: 36px;
-    box-shadow: 
-      12px 12px 0px var(--color-black),
-      0 0 50px rgba(0, 0, 0, 0.4);
-    background: radial-gradient(circle at 50% 15%, #ff5c9d 0%, #ff1493 35%, #c2185b 75%, #4a0028 100%);
-    overflow: hidden;
+/* Redução de movimento para acessibilidade */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
