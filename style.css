@@ -388,7 +388,7 @@ body {
     inset 0 1px 1px rgba(255, 255, 255, 0.4);
   opacity: 0;
   transform: translateY(18px);
-  animation: entranceFadeUp 0.8s var(--ease-spring) 0.25s forwards;
+  animation: entranceFadeUp 0.8s var(--ease-spring) 0.4s forwards;
 }
 
 /* Shimmer de luz */
@@ -452,7 +452,7 @@ body {
     inset 0 0 18px rgba(240, 0, 0, 0.08);
   opacity: 0;
   transform: translateY(18px);
-  animation: entranceFadeUp 0.8s var(--ease-spring) 0.4s forwards;
+  animation: entranceFadeUp 0.8s var(--ease-spring) 0.55s forwards;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
@@ -506,7 +506,7 @@ body {
     inset 0 0 18px rgba(255, 107, 0, 0.08);
   opacity: 0;
   transform: translateY(18px);
-  animation: entranceFadeUp 0.8s var(--ease-spring) 0.55s forwards;
+  animation: entranceFadeUp 0.8s var(--ease-spring) 0.25s forwards;
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
 }
