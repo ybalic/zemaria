@@ -494,6 +494,66 @@ body {
 }
 
 /* ==========================================================================
+   BOTÃO 3 — PRIVACY (PRETO COM ACENTO LARANJA)
+   ========================================================================== */
+
+.btn-privacy {
+  background: linear-gradient(135deg, rgba(16, 16, 16, 0.95) 0%, rgba(8, 8, 8, 0.98) 100%);
+  border: 1.5px solid #FF6B00;
+  box-shadow: 
+    0 6px 24px rgba(0, 0, 0, 0.8),
+    0 0 18px rgba(255, 107, 0, 0.2),
+    inset 0 0 18px rgba(255, 107, 0, 0.08);
+  opacity: 0;
+  transform: translateY(18px);
+  animation: entranceFadeUp 0.8s var(--ease-spring) 0.55s forwards;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.btn-privacy .btn-icon-wrapper {
+  background: rgba(255, 107, 0, 0.12);
+  border: 1px solid rgba(255, 107, 0, 0.35);
+  box-shadow: 0 0 15px rgba(255, 107, 0, 0.2);
+}
+
+.btn-privacy .icon-img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  display: block;
+}
+
+.btn-privacy .btn-title {
+  color: var(--text-white);
+  letter-spacing: 0.05em;
+}
+
+.btn-privacy .btn-subtitle {
+  color: var(--text-muted);
+}
+
+.btn-privacy .btn-arrow {
+  color: #FF6B00;
+}
+
+.btn-privacy:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(24, 15, 8, 0.98) 0%, rgba(12, 8, 4, 0.98) 100%);
+  border-color: #FF852B;
+  box-shadow: 
+    0 8px 30px rgba(0, 0, 0, 0.85),
+    0 0 32px rgba(255, 107, 0, 0.45),
+    inset 0 0 25px rgba(255, 107, 0, 0.18);
+}
+
+.btn-privacy:hover .btn-icon-wrapper {
+  background: rgba(255, 107, 0, 0.22);
+  border-color: #FF852B;
+  box-shadow: 0 0 20px rgba(255, 107, 0, 0.45);
+}
+
+/* ==========================================================================
    RODAPÉ
    ========================================================================== */
 

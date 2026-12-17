@@ -10,6 +10,7 @@
 const LINKS_CONFIG = {
   telegram: "https://api.horsebot.com.br/l/sd0724?utm_source=bio&utm_medium=link&utm_campaign=organico", // Substitua pelo seu link do Telegram
   whatsapp: "https://wa.me/5561982386421?text=Oi%20Z%C3%A9%20vim%20do%20Instagram!", // Substitua pelo seu link do WhatsApp
+  privacy: "https://paypack.fans/zemariaon", // Substitua pelo seu link da Privacy
 };
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -24,6 +25,7 @@ document.addEventListener("DOMContentLoaded", () => {
 function initLinks() {
   const btnTelegram = document.getElementById("btn-telegram");
   const btnWhatsapp = document.getElementById("btn-whatsapp");
+  const btnPrivacy = document.getElementById("btn-privacy");
 
   if (btnTelegram && LINKS_CONFIG.telegram && LINKS_CONFIG.telegram !== "SEU_LINK_DO_TELEGRAM") {
     btnTelegram.setAttribute("href", LINKS_CONFIG.telegram);
@@ -33,8 +35,12 @@ function initLinks() {
     btnWhatsapp.setAttribute("href", LINKS_CONFIG.whatsapp);
   }
 
+  if (btnPrivacy && LINKS_CONFIG.privacy) {
+    btnPrivacy.setAttribute("href", LINKS_CONFIG.privacy);
+  }
+
   // Feedback amigável se os links ainda forem os placeholders padrão
-  [btnTelegram, btnWhatsapp].forEach((btn) => {
+  [btnTelegram, btnWhatsapp, btnPrivacy].forEach((btn) => {
     if (!btn) return;
     btn.addEventListener("click", (e) => {
       const href = btn.getAttribute("href");
