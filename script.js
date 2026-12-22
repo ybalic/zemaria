@@ -10,7 +10,7 @@
 const LINKS_CONFIG = {
   telegram: "https://api.horsebot.com.br/l/sd0724?utm_source=bio&utm_medium=link&utm_campaign=organico", // Substitua pelo seu link do Telegram
   whatsapp: "https://wa.me/5561982386421?text=Oi%20Z%C3%A9%20vim%20do%20Instagram!", // Substitua pelo seu link do WhatsApp
-  privacy: "https://paypack.fans/zemariaon", // Substitua pelo seu link da Privacy
+  privacy: "https://pay.orionbot.space/p/ze-maria-5119", // Substitua pelo seu link da Privacy
 };
 
 document.addEventListener("DOMContentLoaded", () => {
